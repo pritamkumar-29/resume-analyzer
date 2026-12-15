@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Results from "./components/Results";
+import type { Analysis } from "./types";
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState("");
-  const [analysis, setAnalysis] = useState<unknown>(null);
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
 
@@ -74,11 +76,7 @@ export default function Home() {
       </button>
 
       {error && <p className="mt-4 text-red-600">{error}</p>}
-      {analysis !== null && (
-        <pre className="mt-6 whitespace-pre-wrap rounded border p-4 text-sm">
-          {JSON.stringify(analysis, null, 2)}
-        </pre>
-      )}
+      {analysis && <Results analysis={analysis} />}
     </main>
   );
 }
